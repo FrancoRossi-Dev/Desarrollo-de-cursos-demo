@@ -1,0 +1,37 @@
+---
+interface Props {
+  inminentes: number;
+  proximos: number;
+  lejanos: number;
+}
+const { inminentes, proximos, lejanos } = Astro.props;
+---
+<details class="collapsible">
+  <summary class="collapsible-header">
+    <span class="toggle-icon">▶</span>
+    <span class="section-emoji">ℹ️</span>
+    <h2>
+      Próximos vencimientos
+      <span class="venc-inline venc-inline--peligro">{inminentes}</span>
+      <span class="venc-inline venc-inline--alerta">{proximos}</span>
+      <span class="venc-inline venc-inline--ok">{lejanos}</span>
+    </h2>
+  </summary>
+  <div class="collapsible-content">
+    <p class="empty-state">Sin vencimientos próximos registrados.</p>
+  </div>
+</details>
+
+<style>
+  .venc-inline {
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .venc-inline::before { content: '('; }
+  .venc-inline::after  { content: ')'; }
+
+  .venc-inline--peligro { color: var(--color-danger-500); }
+  .venc-inline--alerta  { color: var(--color-warning-700); }
+  .venc-inline--ok      { color: var(--color-safe-500); }
+</style>

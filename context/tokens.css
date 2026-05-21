@@ -1,0 +1,156 @@
+:root {
+
+  /* ─── WHITE / BLACK ─────────────────────────────────── */
+  --color-white: #FFFFFF;
+  --color-black: #141616;
+
+  /* ─── PRIMARY (Blue) ────────────────────────────────── */
+  --primary-color-100: #E3F4FB;
+  --primary-color-200: #A1D3E8;
+  --primary-color-300: #69B5D6;
+  --primary-color-400: #32A5D6;
+  --primary-color-500: #0082B9;
+  --primary-color-600: #005D85;
+  --primary-color-700: #004E6F;
+  --primary-color-800: #04435D;
+  --primary-color-900: #013045;
+
+  /* ─── ACCENT (Orange) ───────────────────────────────── */
+  --accent-color-100: #FAEADC;
+  --accent-color-200: #F8C89A;
+  --accent-color-300: #FAB676;
+  --accent-color-400: #F79D47;
+  --accent-color-500: #F08219;
+  --accent-color-cta: #DD7711;  /* CTA default — between 500 and 600 */
+  --accent-color-600: #BB5F06;
+  --accent-color-700: #9A4F07;
+  --accent-color-800: #693503;
+  --accent-color-900: #4E2703;
+
+  /* ─── GREY ──────────────────────────────────────────── */
+  --grey-color-100: #F1F1F1;
+  --grey-color-200: #D9D9D9;
+  --grey-color-300: #BCBFC0;
+  --grey-color-400: #A4A8AA;
+  --grey-color-500: #747B7F;
+  --grey-color-600: #4B575D;
+  --grey-color-700: #2B3337;
+  --grey-color-800: #1D2123;
+  --grey-color-900: #0E0F10;
+
+  /* ─── STATUS ────────────────────────────────────────── */
+
+  /* Safe (Green) */
+  --color-safe-300: #10F378;
+  --color-safe-500: #0F974E;
+  --color-safe-700: #035026;
+
+  /* Warning (Yellow) */
+  --color-warning-300: #F1E05D;
+  --color-warning-500: #D6C11C;
+  --color-warning-700: #9A9D00;
+
+  /* Danger (Red) */
+  --color-danger-300: #F2A8A8;
+  --color-danger-500: #D82323;
+  --color-danger-700: #6A0D0D;
+
+
+  /* ─── SPACING (4-point grid) ────────────────────────── */
+  --gap-xs:      0.25rem;  /*  4px */
+  --gap-s:       0.5rem;   /*  8px */
+  --gap-m:       1rem;     /* 16px */
+  --gap-l:       1.5rem;   /* 24px */
+  --gap-section: 2rem;     /* 32px */
+
+  /* ─── TYPOGRAPHY: FONT FAMILIES ────────────────────── */
+  --font-heading:  'All Round Gothic', sans-serif;  /* Títulos y destacados */
+  --font-body:     'Raleway', sans-serif;            /* Subtítulos y cuerpo de texto */
+  --font-fallback: Arial, sans-serif;                /* Fallback */
+
+  /* ─── TYPOGRAPHY: FONT SIZE PRIMITIVES ─────────────── */
+  --font-size-xs:  0.75rem;    /* 12px */
+  --font-size-sm:  0.875rem;   /* 14px */
+  --font-size-base: 1rem;      /* 16px */
+  --font-size-lg:  1.25rem;    /* 20px */
+  --font-size-xl:  1.5rem;     /* 24px */
+  --font-size-2xl: 2rem;       /* 32px */
+  --font-size-3xl: 2.5rem;     /* 40px */
+
+  /* ─── TYPOGRAPHY: FONT WEIGHT PRIMITIVES ───────────── */
+  --font-weight-regular:   400;
+  --font-weight-semibold:  600;
+  --font-weight-bold:      700;
+
+  /* ─── TYPOGRAPHY: LINE HEIGHT PRIMITIVES ───────────── */
+  --line-height-tight:   1.2;
+  --line-height-snug:    1.25;
+  --line-height-normal:  1.3;
+  --line-height-relaxed: 1.4;
+  --line-height-loose:   1.5;
+  --line-height-body:    1.6;
+
+  /* ─── TYPOGRAPHY: TEXT STYLES ───────────────────────── */
+  /* Usage: apply these as a group per element             */
+
+  /* h1 — 2.5rem / 700 / lh 1.2 */
+  --text-h1-size:        var(--font-size-3xl);
+  --text-h1-weight:      var(--font-weight-bold);
+  --text-h1-line-height: var(--line-height-tight);
+  --text-h1-font:        var(--font-heading);
+
+  /* h2 — 2rem / 700 / lh 1.25 */
+  --text-h2-size:        var(--font-size-2xl);
+  --text-h2-weight:      var(--font-weight-bold);
+  --text-h2-line-height: var(--line-height-snug);
+  --text-h2-font:        var(--font-heading);
+
+  /* h3 — 1.5rem / 600 / lh 1.3 */
+  --text-h3-size:        var(--font-size-xl);
+  --text-h3-weight:      var(--font-weight-semibold);
+  --text-h3-line-height: var(--line-height-normal);
+  --text-h3-font:        var(--font-heading);
+
+  /* h4 — 1.25rem / 600 / lh 1.4 */
+  --text-h4-size:        var(--font-size-lg);
+  --text-h4-weight:      var(--font-weight-semibold);
+  --text-h4-line-height: var(--line-height-relaxed);
+  --text-h4-font:        var(--font-heading);
+
+  /* h5 — 1.125rem / 600 / lh 1.5 */
+  --text-h5-size:        1.125rem;
+  --text-h5-weight:      var(--font-weight-semibold);
+  --text-h5-line-height: var(--line-height-loose);
+  --text-h5-font:        var(--font-heading);
+
+  /* h6 — 1rem / 600 / lh 1.5 */
+  --text-h6-size:        var(--font-size-base);
+  --text-h6-weight:      var(--font-weight-semibold);
+  --text-h6-line-height: var(--line-height-loose);
+  --text-h6-font:        var(--font-heading);
+
+  /* text-lg — 1.25rem / 400 / lh 1.6 */
+  --text-lg-size:        var(--font-size-lg);
+  --text-lg-weight:      var(--font-weight-regular);
+  --text-lg-line-height: var(--line-height-body);
+  --text-lg-font:        var(--font-body);
+
+  /* text — 1rem / 400 / lh 1.6 */
+  --text-base-size:        var(--font-size-base);
+  --text-base-weight:      var(--font-weight-regular);
+  --text-base-line-height: var(--line-height-body);
+  --text-base-font:        var(--font-body);
+
+  /* text-sm — 0.875rem / 400 / lh 1.6 */
+  --text-sm-size:        var(--font-size-sm);
+  --text-sm-weight:      var(--font-weight-regular);
+  --text-sm-line-height: var(--line-height-body);
+  --text-sm-font:        var(--font-body);
+
+  /* text-xs — 0.75rem / 400 / lh 1.6 */
+  --text-xs-size:        var(--font-size-xs);
+  --text-xs-weight:      var(--font-weight-regular);
+  --text-xs-line-height: var(--line-height-body);
+  --text-xs-font:        var(--font-body);
+
+}

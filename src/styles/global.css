@@ -1,0 +1,1005 @@
+/* ─── All Round Gothic — local @font-face ───────────────── */
+@font-face {
+  font-family: 'All Round Gothic';
+  src: url('../assets/fonts/All-Round-Gothic/AllRoundGothic-XLig.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'All Round Gothic';
+  src: url('../assets/fonts/All-Round-Gothic/AllRoundGothic-XLigOblique.ttf') format('truetype');
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'All Round Gothic';
+  src: url('../assets/fonts/All-Round-Gothic/AllRoundGothic-Book.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'All Round Gothic';
+  src: url('../assets/fonts/All-Round-Gothic/AllRoundGothic-BookOblique.ttf') format('truetype');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'All Round Gothic';
+  src: url('../assets/fonts/All-Round-Gothic/AllRoundGothic-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'All Round Gothic';
+  src: url('../assets/fonts/All-Round-Gothic/AllRoundGothic-MediumOblique.ttf') format('truetype');
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'All Round Gothic';
+  src: url('../assets/fonts/All-Round-Gothic/AllRoundGothic-Demi.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'All Round Gothic';
+  src: url('../assets/fonts/All-Round-Gothic/AllRoundGothic-DemiOblique.ttf') format('truetype');
+  font-weight: 600;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'All Round Gothic';
+  src: url('../assets/fonts/All-Round-Gothic/AllRoundGothic-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'All Round Gothic';
+  src: url('../assets/fonts/All-Round-Gothic/AllRoundGothic-BoldOblique.ttf') format('truetype');
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@import 'tailwindcss';
+
+/* ═══════════════════════════════════════════════════════════
+ * LAYER 1 — PRIMITIVE TOKENS
+ * Source of truth: context/tokens.css
+ * Raw scale values — NEVER use directly in component CSS.
+ * ═══════════════════════════════════════════════════════════ */
+:root {
+  /* ─── WHITE / BLACK ─────────────────────────────────── */
+  --color-white: #ffffff;
+  --color-black: #141616;
+
+  /* ─── PRIMARY (Blue) ────────────────────────────────── */
+  --primary-color-100: #e3f4fb;
+  --primary-color-200: #a1d3e8;
+  --primary-color-300: #69b5d6;
+  --primary-color-400: #32a5d6;
+  --primary-color-500: #0082b9;
+  --primary-color-600: #005d85;
+  --primary-color-700: #004e6f;
+  --primary-color-800: #04435d;
+  --primary-color-900: #013045;
+
+  /* ─── ACCENT (Orange) ───────────────────────────────── */
+  --accent-color-100: #faeadc;
+  --accent-color-200: #f8c89a;
+  --accent-color-300: #fab676;
+  --accent-color-400: #f79d47;
+  --accent-color-500: #f08219;
+  --accent-color-cta: #dd7711; /* CTA default — between 500 and 600 */
+  --accent-color-600: #bb5f06;
+  --accent-color-700: #9a4f07;
+  --accent-color-800: #693503;
+  --accent-color-900: #4e2703;
+
+  /* ─── GREY ──────────────────────────────────────────── */
+  --grey-color-100: #f1f1f1;
+  --grey-color-200: #d9d9d9;
+  --grey-color-300: #bcbfc0;
+  --grey-color-400: #a4a8aa;
+  --grey-color-500: #747b7f;
+  --grey-color-600: #4b575d;
+  --grey-color-700: #2b3337;
+  --grey-color-800: #1d2123;
+  --grey-color-900: #0e0f10;
+
+  /* ─── STATUS ────────────────────────────────────────── */
+  --color-safe-300: #10f378;
+  --color-safe-500: #0f974e;
+  --color-safe-700: #035026;
+
+  --color-warning-300: #f1e05d;
+  --color-warning-500: #d6c11c;
+  --color-warning-700: #9a9d00;
+
+  --color-danger-300: #f2a8a8;
+  --color-danger-500: #d82323;
+  --color-danger-700: #6a0d0d;
+
+  /* ─── SPACING (4-point grid) ────────────────────────── */
+  --gap-xs: 0.25rem; /*  4px */
+  --gap-s: 0.5rem; /*  8px */
+  --gap-m: 1rem; /* 16px */
+  --gap-l: 1.5rem; /* 24px */
+  --gap-section: 2rem; /* 32px */
+
+  /* ─── TYPOGRAPHY: FONT FAMILIES ────────────────────── */
+  --font-heading: 'All Round Gothic', sans-serif;
+  --font-body: 'Raleway', sans-serif;
+  --font-fallback: Arial, sans-serif;
+
+  /* ─── TYPOGRAPHY: FONT SIZE ─────────────────────────── */
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.5rem;
+  --font-size-2xl: 2rem;
+  --font-size-3xl: 2.5rem;
+
+  /* ─── TYPOGRAPHY: FONT WEIGHT ───────────────────────── */
+  --font-weight-regular: 400;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* ─── TYPOGRAPHY: LINE HEIGHT ───────────────────────── */
+  --line-height-tight: 1.2;
+  --line-height-snug: 1.25;
+  --line-height-normal: 1.3;
+  --line-height-relaxed: 1.4;
+  --line-height-loose: 1.5;
+  --line-height-body: 1.6;
+
+  /* ─── TYPOGRAPHY: TEXT STYLE COMPOSITES ─────────────── */
+  --text-h1-size: var(--font-size-3xl);
+  --text-h1-weight: var(--font-weight-bold);
+  --text-h1-line-height: var(--line-height-tight);
+  --text-h1-font: var(--font-heading);
+
+  --text-h2-size: var(--font-size-2xl);
+  --text-h2-weight: var(--font-weight-bold);
+  --text-h2-line-height: var(--line-height-snug);
+  --text-h2-font: var(--font-heading);
+
+  --text-h3-size: var(--font-size-xl);
+  --text-h3-weight: var(--font-weight-semibold);
+  --text-h3-line-height: var(--line-height-normal);
+  --text-h3-font: var(--font-heading);
+
+  --text-h4-size: var(--font-size-lg);
+  --text-h4-weight: var(--font-weight-semibold);
+  --text-h4-line-height: var(--line-height-relaxed);
+  --text-h4-font: var(--font-heading);
+
+  --text-h5-size: 1.125rem;
+  --text-h5-weight: var(--font-weight-semibold);
+  --text-h5-line-height: var(--line-height-loose);
+  --text-h5-font: var(--font-heading);
+
+  --text-h6-size: var(--font-size-base);
+  --text-h6-weight: var(--font-weight-semibold);
+  --text-h6-line-height: var(--line-height-loose);
+  --text-h6-font: var(--font-heading);
+
+  --text-lg-size: var(--font-size-lg);
+  --text-lg-weight: var(--font-weight-regular);
+  --text-lg-line-height: var(--line-height-body);
+  --text-lg-font: var(--font-body);
+
+  --text-base-size: var(--font-size-base);
+  --text-base-weight: var(--font-weight-regular);
+  --text-base-line-height: var(--line-height-body);
+  --text-base-font: var(--font-body);
+
+  --text-sm-size: var(--font-size-sm);
+  --text-sm-weight: var(--font-weight-regular);
+  --text-sm-line-height: var(--line-height-body);
+  --text-sm-font: var(--font-body);
+
+  --text-xs-size: var(--font-size-xs);
+  --text-xs-weight: var(--font-weight-regular);
+  --text-xs-line-height: var(--line-height-body);
+  --text-xs-font: var(--font-body);
+}
+
+/* ═══════════════════════════════════════════════════════════
+ * LAYER 2 — SEMANTIC TOKENS (@theme → Tailwind utilities)
+ * Maps primitives to intent. Always use these in component CSS.
+ * Tailwind generates bg-*, text-*, border-* etc. from --color-*
+ * ═══════════════════════════════════════════════════════════ */
+@theme {
+  /* ── Font Families ──────────────────────────────────── */
+  --font-heading: 'All Round Gothic', sans-serif;
+  --font-body: 'Raleway', sans-serif;
+
+  /* ── Colors: Action / Interactive (Primary Blue) ────── */
+  --color-action-default: var(--primary-color-500); /* #0082B9 */
+  --color-action-hover: var(--primary-color-400); /* #32A5D6 */
+  --color-action-pressed: var(--primary-color-600); /* #005D85 */
+  --color-action-disabled: var(--grey-color-400); /* #A4A8AA */
+  --color-action-subtle: var(--primary-color-100); /* #E3F4FB */
+
+  /* ── Colors: CTA / Highlight (orange — platform entry only) */
+  --color-cta-default: var(--accent-color-cta);
+  --color-cta-hover: var(--accent-color-400); /* #F79D47 */
+  --color-cta-pressed: var(--accent-color-600); /* #BB5F06 */
+  --color-cta-subtle: var(--accent-color-100); /* #FAEADC */
+
+  /* ── Colors: Surface ────────────────────────────────── */
+  --color-surface-identity: var(--primary-color-700); /* #004E6F */
+  --color-surface-identity-text: var(--primary-color-100); /* #E3F4FB */
+  --color-surface-bg: var(--grey-color-200); /* #DEDFE0 */
+  --color-surface-section: var(--color-white); /* #FFFFFF */
+  --color-surface-subtle: var(--grey-color-100); /* #F1F1F1 */
+  --color-surface-overlay: rgba(14, 15, 16, 0.25);
+
+  /* ── Colors: Text ───────────────────────────────────── */
+  --color-text: var(--grey-color-800); /* #1D2123 */
+  --color-text-secondary: var(--grey-color-500); /* #747B7F */
+  --color-text-disabled: var(--grey-color-300); /* #BCBFC0 */
+  --color-text-on-dark: var(--grey-color-100); /* #F1F1F1 */
+
+  /* ── Colors: Feedback ───────────────────────────────── */
+  --color-danger: var(--color-danger-500); /* #D82323 */
+  --color-danger-dark: var(--color-danger-700); /* #6A0D0D */
+  --color-danger-light: var(--color-danger-300); /* #F2A8A8 */
+
+  --color-warning: var(--color-warning-500); /* #D6C11C */
+  --color-warning-dark: var(--color-warning-700); /* #9A9D00 */
+  --color-warning-light: var(--color-warning-300); /* #F1E05D */
+
+  --color-success: var(--color-safe-500); /* #0F974E */
+  --color-success-dark: var(--color-safe-700); /* #035026 */
+  --color-success-light: var(--color-safe-300); /* #10F378 */
+
+  /* ── Spacing → Tailwind spacing utilities ───────────── */
+  --spacing-xs: var(--gap-xs); /* 0.25rem /  4px */
+  --spacing-s: var(--gap-s); /* 0.5rem  /  8px */
+  --spacing-m: var(--gap-m); /* 1rem    / 16px */
+  --spacing-l: var(--gap-l); /* 1.5rem  / 24px */
+  --spacing-section: var(--gap-section); /* 2rem    / 32px */
+
+  /* ── Text Scale → Tailwind text-* utilities ─────────── */
+  --text-xs: var(--font-size-xs); /* 0.75rem  */
+  --text-xs--line-height: var(--line-height-body);
+  --text-sm: var(--font-size-sm); /* 0.875rem */
+  --text-sm--line-height: var(--line-height-body);
+  --text-base: var(--font-size-base); /* 1rem     */
+  --text-base--line-height: var(--line-height-body);
+  --text-lg: var(--font-size-lg); /* 1.25rem  */
+  --text-lg--line-height: var(--line-height-body);
+  --text-xl: var(--font-size-xl); /* 1.5rem   */
+  --text-xl--line-height: var(--line-height-loose);
+  --text-2xl: var(--font-size-2xl); /* 2rem     */
+  --text-2xl--line-height: var(--line-height-snug);
+  --text-3xl: var(--font-size-3xl); /* 2.5rem   */
+  --text-3xl--line-height: var(--line-height-tight);
+}
+
+/* ═══════════════════════════════════════════════════════════
+ * LAYER 3 — BASE / RESET
+ * Global element defaults using semantic tokens only.
+ * ═══════════════════════════════════════════════════════════ */
+body {
+  background-color: var(--color-surface-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  min-height: 100vh;
+}
+
+/* ─── Layout ──────────────────────────────────────────────── */
+.page-container {
+  max-width: 80rem;
+  width: 100%;
+  margin-inline: auto;
+  padding: var(--gap-section);
+}
+
+/* ─── Bento card ──────────────────────────────────────────── */
+.bento-card {
+  background-color: var(--color-white);
+  padding: var(--gap-section);
+  font-size: var(--font-size-base);
+  box-shadow: 0px 3px 8px rgba(0, 0, 0, 0.15);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--gap-m);
+  transition: 250ms;
+  border: 3px solid var(--color-white);
+}
+
+/* .bento-card:hover { border-color: var(--color-cta-default); } */
+.bento-card:hover {
+  border: 3px solid var(--color-cta-hover); /* --secondary-color-light */
+  box-shadow: 0px 3px 4px rgba(221, 119, 17, 0.2); /* --secondary-color-alpha */
+}
+
+/* ─── Bento card — hero variant ──────────────────────────── */
+.bento-card.bento-hero {
+  background-color: var(--color-surface-identity);
+  border-color: var(--color-surface-identity);
+  justify-content: center;
+  align-items: center;
+}
+
+.bento-card.bento-hero:hover {
+  border-color: var(--color-surface-identity);
+  box-shadow: 0px 3px 8px rgba(0, 0, 0, 0.2);
+}
+
+.bento-card.bento-hero h1 {
+  color: var(--color-surface-identity-text);
+  font-family: var(--font-heading);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-2xl);
+  margin: 0;
+  text-align: center;
+}
+
+/* ─── Utility ─────────────────────────────────────────────── */
+.text-secondary {
+  color: var(--color-text-secondary);
+}
+
+/* ─── Badge ───────────────────────────────────────────────── */
+.badge-blue {
+  background-color: var(--primary-color-500);
+}
+
+.inline-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  color: white;
+  border-radius: 2rem;
+  min-width: 1.5rem;
+  height: 1.5rem;
+  padding: 0 var(--gap-xs);
+}
+
+/* ─── Empty state ─────────────────────────────────────────── */
+.empty-state {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  margin: 0;
+}
+
+/* ─── Outline action button (secondary) ──────────────────── */
+.util-btn {
+  display: block;
+  padding: var(--gap-xs) var(--gap-m);
+  border-radius: 7px;
+  border: 2px solid var(--color-action-default);
+  color: var(--color-action-default);
+  background: white;
+  text-align: center;
+  font-family: var(--font-body);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 150ms ease;
+}
+
+.util-btn:hover {
+  background-color: var(--color-action-subtle);
+  text-decoration: none;
+}
+
+/* ─── Filter row ─────────────────────────────────────────── */
+.filter-row {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* ─── Section icon (replaces emoji) ──────────────────────── */
+.section-icon {
+  width: 14px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+/* ─── En tratamiento — table group spacing ───────────────── */
+.trat-tables {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-l);
+}
+
+/* ─── Filter button ───────────────────────────────────────── */
+.filter-btn {
+  padding: var(--gap-xs) var(--gap-m);
+  border-radius: 5px;
+  border: 2px solid var(--primary-color-500);
+  color: var(--primary-color-500);
+  background: white;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  transition: background-color 150ms ease;
+}
+
+.filter-btn:hover {
+  background-color: var(--primary-color-100);
+}
+
+.filter-btn--active {
+  background-color: var(--primary-color-500);
+  color: white;
+}
+
+.filter-btn--active:hover {
+  background-color: var(--primary-color-600);
+}
+
+/* ─── Assign button ───────────────────────────────────────── */
+.btn-asignar {
+  padding: var(--gap-xs) var(--gap-s);
+  font-size: var(--font-size-xs);
+  font-family: var(--font-body);
+  font-weight: var(--font-weight-semibold);
+  border-radius: 5px;
+  border: 1.5px solid var(--primary-color-500);
+  color: var(--primary-color-500);
+  background: white;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 150ms ease;
+}
+
+.btn-asignar:hover {
+  background-color: var(--primary-color-100);
+}
+
+/* ─── Admin table ─────────────────────────────────────────── */
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-sm);
+  font-family: var(--font-body);
+}
+
+.admin-table thead tr {
+  background-color: var(--primary-color-200);
+}
+
+.admin-table th {
+  color: var(--primary-color-700);
+  font-weight: var(--font-weight-semibold);
+  padding: var(--gap-xs) var(--gap-s);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.admin-table td {
+  padding: var(--gap-xs) var(--gap-s);
+  vertical-align: middle;
+  color: var(--color-text);
+}
+
+.admin-table td:not(:first-child) {
+  white-space: nowrap;
+}
+
+.admin-table th:nth-child(7),
+.admin-table td:nth-child(7) {
+  width: 1%;
+}
+
+.admin-table tbody tr:nth-child(even) td {
+  background-color: var(--primary-color-100);
+}
+
+/* ─── Bento card — title row ─────────────────────────────── */
+.bento-title-row {
+  display: flex;
+  gap: var(--gap-s); /* --gap-small → --gap-s */
+  justify-content: start;
+  align-items: center;
+}
+
+.bento-title-row span {
+  height: var(--font-size-xl); /* matches h3 size = 1.5rem */
+  display: flex;
+  align-items: center;
+}
+
+.bento-title-row h2 {
+  font-size: var(--font-size-xl); /* --fontSize-h3 → xl = 1.5rem */
+  color: var(--color-surface-identity); /* --bg-color-blue → #004E6F  */
+  font-family: var(--font-body);
+  font-weight: var(--font-weight-bold);
+  margin: 0;
+}
+
+h3 {
+  font-family: var(--font-heading);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-base);
+  color: var(--color-surface-identity);
+}
+
+/* this is old css, we need to adapt it */
+/* site css */
+
+/* General */
+/* color de fondo */
+
+/* h1 {
+    color: var(--color-white) !important;
+    padding: var(--gap-medium);
+    margin-bottom: var(--gap-small);
+    font-size: var(--fontSize-h1);
+    font-weight: 700;
+    font-family: Arial, Helvetica, sans-serif;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+  } */
+
+hr {
+  border-top: 2.5px solid #005d85;
+}
+
+/* secciones */
+/* same as our bento sections */
+/* .section {
+  background-color: var(--color-white);
+  padding: var(--gap-section);
+
+
+  font-size: var(--fontSize-text);
+  box-shadow: 0px 3px 8px rgba(0, 0, 0, 0.15);
+  border-radius: 10px;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-medium);
+
+  transition: 250ms;
+  border: 3px solid var(--color-white);
+
+  &:hover {
+    border: 3px solid var(--secondary-color-light);
+    box-shadow: 0px 3px 4px var(--secondary-color-alpha);
+  }
+
+  .titleRow {
+    display: flex;
+    gap: var(--gap-small);
+    justify-content: flex-start;
+    align-items: center;
+
+    span {
+      height: var(--fontSize-h3);
+    }
+
+    h2 {
+      font-size: var(--fontSize-h3);
+      color: var(--bg-color-blue);
+      text-align: left;
+      font-weight: 700;
+      margin: 0;
+    }
+  }
+
+  h3 {
+    font-size: var(--fontSize-text-lg);
+    color: var(--color-grey-600);
+    text-align: left;
+    font-weight: bold;
+    margin: 0;
+  }
+} */
+
+/* Bloque */
+
+#asignados .bloque {
+  margin-top: 20px;
+  margin-bottom: 40px;
+}
+
+/* iconos */
+
+.estados {
+  position: relative;
+}
+
+.ms-vb2 {
+  width: 500px;
+  margin-left: 50px;
+}
+
+.icon {
+  position: absolute;
+  left: -1px;
+  height: 10px;
+}
+
+#impresiones-pendientes-listado,
+#impresiones-pendientes-listado a {
+  font-size: 14px;
+}
+
+/* BTN - LINKS */
+.btn-wrapper {
+  display: flex;
+  gap: 1.6rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+}
+
+.btn-wrapper-s {
+  display: grid;
+  gap: var(--gap-medium);
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.btn {
+  border-radius: 7px;
+  border: 3px solid var(--primary-color);
+  cursor: pointer;
+  font-weight: bold;
+  transition: 200ms;
+  text-align: center;
+
+  font-size: var(--fontSize-text);
+  padding: var(--fontSize-text) calc(var(--fontSize-text) * 2);
+
+  &:hover {
+    text-decoration: none;
+  }
+}
+
+.btn-prim {
+  box-shadow: 0px 3px 6px rgba(0, 39, 56, 0.33);
+
+  font-size: 1rem;
+  padding: 1rem calc(1rem * 1.6);
+  color: white;
+  background: var(--primary-color);
+  background: linear-gradient(180deg, #007db3 0%, #005d85 100%);
+  transition:
+    background 300ms ease,
+    transform 300ms ease,
+    color 50ms ease;
+
+  &:hover {
+    transform: scale(1.05);
+    background: white;
+    /* background: linear-gradient(180deg, #ffffff 0%, #ffffff 100%); */
+    color: #007db3;
+  }
+}
+
+.destacado {
+  /* background-color: var(--secondary-color); */
+  background: linear-gradient(180deg, var(--secondary-color) 0%, #b3600d 100%);
+  transition:
+    background 300ms ease,
+    transform 300ms ease,
+    color 50ms ease;
+  border-color: var(--secondary-color);
+  color: white;
+  width: auto;
+
+  padding: 8.75px 0;
+}
+
+.btn-sec {
+  border-color: var(--primary-color);
+  color: var(--primary-color) !important;
+  background-color: white;
+
+  &:hover {
+    background-color: #bfeaf7;
+  }
+}
+
+.btn-sidebar {
+  text-align: left;
+  padding: 0.5rem 0 0.5rem 1rem;
+  display: block;
+  cursor: pointer;
+}
+
+.btn-ter {
+  color: var(--primary-color);
+  padding: 8px 0 8px 0;
+
+  font-weight: bold;
+  font-size: 1rem;
+
+  transition: 400ms;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--primary-color-light);
+  }
+}
+
+.btn-text {
+  padding: 0;
+  color: var(--primary-color);
+  border: none;
+  text-align: left;
+
+  &:visited {
+    color: var(--primary-color);
+  }
+
+  &:hover {
+    color: var(--primary-color-light);
+  }
+}
+
+.btn-wrapper a,
+.btn-wrapper a:visited,
+.btn-wrapper a:active,
+.btn-wrapper-s a,
+.btn-wrapper-s a:visited,
+.btn-wrapper-s a:active {
+  color: white;
+  font-size: var(--fontSize-text);
+  text-decoration: none;
+}
+
+.btn-wrapper a:hover {
+  color: #0082b9;
+  font-size: var(--fontSize-text);
+  text-decoration: none;
+}
+
+.btn-wrapper-s a:hover {
+  color: var(--secondary-color) !important;
+}
+
+/* sobre escribir estilo base */
+/* links */
+.ms-vb2 {
+  padding: 4px 8px 4px 20px;
+}
+
+.ms-vh-div a {
+  font-size: 0.8rem;
+  padding: 10px 0 10px 16px;
+}
+
+td.ms-vb-title a {
+  padding: 4px 8px 4px 20px;
+}
+
+.ms-alternatingstrong {
+  background-color: #0082b933;
+}
+
+.ms-viewheadertr th.ms-vh2,
+.ms-viewheadertr th.ms-vh {
+  background-color: #0082b969;
+}
+
+.ms-vh-div a {
+  font-weight: bold;
+  color: #006b99;
+}
+
+/* TITULO */
+.ms-core-pageTitle {
+  display: none;
+}
+
+/* BREADCRUMBS */
+.bar-search-breacrumb {
+  background: none;
+}
+
+/* UTILIDADES */
+
+.hidden {
+  display: none;
+}
+
+/* page specific css */
+/* header */
+#section-header {
+  display: flex;
+  gap: var(--gap-medium);
+  background-color: var(--bg-color-blue);
+  border-color: var(--bg-color-blue);
+  color: white;
+  align-items: center;
+  justify-content: center;
+
+  span {
+    font-weight: bold;
+    font-size: 25px;
+  }
+
+  &:hover {
+    border-color: var(--bg-color-blue);
+  }
+}
+
+#section-header-utilidades .utilidades {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+#EnTratamientoContenido {
+  .contenido {
+    margin-top: var(--gap-medium);
+    margin-bottom: var(--gap-section);
+  }
+
+  h3 {
+    cursor: pointer;
+    user-select: none;
+    &:hover {
+      color: var(--primary-color);
+    }
+  }
+}
+
+#tecnico-view .operaciones,
+#section-pendientes .asignar-menu {
+  h3 {
+    margin-top: 1rem;
+    margin-bottom: 0.625rem;
+  }
+}
+
+#asignarAlmuerzos,
+#tecnico-AlmuerzosAsignados {
+  margin-top: -1rem;
+}
+
+#status {
+  /* min-width: 240px; */
+  display: flex;
+  gap: var(--gap-medium);
+  align-items: center;
+  justify-content: center;
+
+  #statusListRoot {
+    width: 100%;
+    display: flex;
+    gap: 3rem;
+    justify-content: center;
+  }
+
+  h3 {
+    margin-top: -0.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  p {
+    margin: 0 0 0.5rem 0;
+    display: flex;
+    font-weight: 500;
+    color: var(--color-grey-600);
+    gap: 0.5rem;
+    align-items: center;
+
+    span {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      font-weight: bold;
+      color: white;
+      background-color: var(--bg-color-blue);
+
+      border-radius: 2rem;
+      width: 2rem;
+      aspect-ratio: 1;
+    }
+  }
+
+  .pendientes span {
+    background-color: var(--secondary-color);
+  }
+}
+
+/* filtrar técnicos */
+#tecnico-view .titleRow {
+  justify-content: space-between;
+
+  div {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--gap-small);
+  }
+}
+
+#filtrarTecnico {
+  div {
+    margin: 0;
+    padding: 0.5rem 1rem;
+  }
+}
+
+.filtrarTecnico_seleccionado {
+  color: white !important;
+  background-color: var(--primary-color) !important;
+  pointer-events: none;
+
+  &:hover {
+    color: white !important;
+    background-color: var(--primary-color) !important;
+  }
+}
+
+/* ── Collapsible bento sections ──────────────────────────── */
+.collapsible > summary {
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+}
+
+.collapsible > summary::-webkit-details-marker {
+  display: none;
+}
+
+.collapsible-header {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-s);
+}
+
+.toggle-icon {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  transition: transform 200ms ease;
+  flex-shrink: 0;
+}
+
+.collapsible[open] > summary .toggle-icon {
+  transform: rotate(90deg);
+}
+
+.section-emoji {
+  font-size: var(--font-size-xl);
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.collapsible-header h2 {
+  font-size: var(--font-size-xl);
+  color: var(--color-surface-identity);
+  font-family: var(--font-heading);
+  font-weight: var(--font-weight-bold);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--gap-xs);
+}
+
+.collapsible-content {
+  padding-top: var(--gap-m);
+}

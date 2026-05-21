@@ -1,0 +1,37 @@
+---
+import TopBar from '../components/layout/TopBar';
+import Breadcrumb from '../components/layout/Breadcrumb';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  crumbs?: Array<{ label: string; href?: string }>;
+  userName?: string;
+}
+
+const { title, crumbs = [], userName = 'Usuario' } = Astro.props;
+---
+
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <TopBar userName={userName} />
+    {crumbs.length > 0 && <Breadcrumb crumbs={crumbs} />}
+    <main class="page-container">
+      <slot />
+    </main>
+  </body>
+</html>

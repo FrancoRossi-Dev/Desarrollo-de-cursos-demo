@@ -1,0 +1,77 @@
+---
+interface StatusRow {
+  label: string;
+  pendientes: number;
+  tratamiento: number;
+}
+
+interface Props {
+  statusData: StatusRow[];
+}
+
+const { statusData } = Astro.props;
+---
+
+<div class="status-grid">
+  {statusData.map((item) => (
+    <div class="status-item">
+      <h3>{item.label}</h3>
+      {item.pendientes > 0 && (
+        <p class="status-row">
+          <span class="badge badge-orange">{item.pendientes}</span>
+          pendientes
+        </p>
+      )}
+      {item.tratamiento > 0 && (
+        <p class="status-row">
+          <span class="badge badge-blue">{item.tratamiento}</span>
+          en tratamiento
+        </p>
+      )}
+    </div>
+  ))}
+</div>
+
+<style>
+  .status-grid {
+    display: flex;
+    gap: var(--gap-l);
+    justify-content: space-around;
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .status-item h3 {
+    font-family: var(--font-heading);
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--font-size-base);
+    color: var(--color-surface-identity);
+    margin: 0 0 var(--gap-s);
+  }
+
+  .status-row {
+    display: flex;
+    align-items: center;
+    gap: var(--gap-xs);
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    margin: 0 0 var(--gap-xs);
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: var(--font-weight-bold);
+    color: white;
+    border-radius: 2rem;
+    min-width: 1.75rem;
+    height: 1.75rem;
+    padding: 0 var(--gap-xs);
+    font-size: var(--font-size-sm);
+    flex-shrink: 0;
+  }
+
+  .badge-orange { background-color: var(--accent-color-cta); }
+  .badge-blue   { background-color: var(--primary-color-500); }
+</style>

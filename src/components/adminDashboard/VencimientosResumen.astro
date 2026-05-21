@@ -1,0 +1,57 @@
+---
+interface Props {
+  inminentes: number;
+  proximos: number;
+  lejanos: number;
+}
+const { inminentes, proximos, lejanos } = Astro.props;
+---
+<!-- 
+<div class="bento-title-row">
+  <h3>Vencimientos</h3>
+</div> -->
+<ul class="venc-list">
+  <li class="venc-row venc-peligro">
+    <span class="venc-count">{inminentes}</span>
+    <span>Vencimientos inminentes</span>
+  </li>
+  <li class="venc-row venc-alerta">
+    <span class="venc-count">{proximos}</span>
+    <span>Vencimientos próximos</span>
+  </li>
+  <li class="venc-row venc-ok">
+    <span class="venc-count">{lejanos}</span>
+    <span>Vencimientos lejanos</span>
+  </li>
+</ul>
+
+<style>
+  .venc-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-s);
+  }
+
+  .venc-row {
+    display: flex;
+    align-items: center;
+    gap: var(--gap-s);
+    font-size: var(--font-size-sm);
+  }
+
+  .venc-count {
+    font-weight: var(--font-weight-bold);
+    background-color:gray;
+    color: white; 
+    border-radius: 2px;
+    min-width: 1.25rem;
+    text-align: center;
+  }
+
+  .venc-peligro .venc-count    { background-color: var(--color-danger-500); }
+  .venc-alerta .venc-count    { background-color: var(--color-warning-700); }
+  .venc-ok .venc-count        { background-color: var(--color-safe-500); }
+</style>

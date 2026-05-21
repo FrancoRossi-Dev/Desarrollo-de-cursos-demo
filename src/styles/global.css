@@ -1003,3 +1003,48 @@ td.ms-vb-title a {
 .collapsible-content {
   padding-top: var(--gap-m);
 }
+
+/* ─── Todas las transacciones ─────────────────────────────── */
+.todas-doc-icon {
+  display: flex;
+  align-items: center;
+  color: var(--primary-color-600);
+}
+
+.todas-tipo-section {
+  margin-bottom: var(--gap-s);
+}
+
+.todas-header-row,
+.todas-data-row {
+  display: grid;
+  grid-template-columns: 2fr 1.2fr 0.8fr 0.8fr 1fr 1fr 0.25fr 1.2fr 0.9fr;
+  gap: 0 var(--gap-s);
+  padding: var(--gap-xs) var(--gap-s);
+  align-items: center;
+  font-size: var(--font-size-xs);
+}
+
+.todas-header-row {
+  background-color: var(--primary-color-200);
+  color: var(--primary-color-700);
+  font-weight: var(--font-weight-semibold);
+  border-radius: 2px;
+}
+
+.todas-data-row:nth-child(even) {
+  background-color: var(--primary-color-100);
+}
+
+.todas-responsable-group > summary.todas-responsable-summary {
+  padding-left: var(--gap-s);
+  font-size: var(--font-size-xs);
+  border-bottom: 1px solid var(--primary-color-200);
+  cursor: pointer;
+  list-style: none;
+}
+
+.todas-responsable-rows {
+  padding-left: var(--gap-s);
+}
+

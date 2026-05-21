@@ -3,6 +3,7 @@ import { getTecnicos } from '../../data/funcionarios';
 
 interface TratBaseRow {
   id: number;
+  txId: number;
   objeto: string;
   solicitado: string;
   area: string;
@@ -16,6 +17,7 @@ interface TratBaseRow {
 
 interface TratImpresionRow {
   id: number;
+  txId: number;
   objeto: string;
   solicitado: string;
   area: string;
@@ -28,6 +30,7 @@ interface TratImpresionRow {
 
 interface TratAlmuerzoRow {
   id: number;
+  txId: number;
   objeto: string;
   solicitado: string;
   area: string;
@@ -41,6 +44,7 @@ interface TratAlmuerzoRow {
 
 interface TratAlojamientoRow {
   id: number;
+  txId: number;
   objeto: string;
   solicitado: string;
   area: string;
@@ -95,6 +99,13 @@ export default function EnTratamiento({
     cursos.length + materiales.length + impresiones.length +
     almuerzos.length + alojamientos.length === 0;
 
+  const filteredCount = activeTecnicoId === 0
+    ? totalEnTratamiento
+    : new Set(
+        [...cursos, ...materiales, ...impresiones, ...almuerzos, ...alojamientos]
+          .map((r) => r.txId)
+      ).size;
+
   return (
     <details className="collapsible">
       <summary className="collapsible-header">
@@ -102,7 +113,7 @@ export default function EnTratamiento({
         <img src="/src/assets/icons/documentIcon.svg" alt="" className="section-icon" />
         <h2>
           En tratamiento
-          <span className="inline-badge badge-blue">{totalEnTratamiento}</span>
+          <span className="inline-badge badge-blue">{filteredCount}</span>
         </h2>
         <div className="filter-row">
           {tecnicos.map((f, i) => (

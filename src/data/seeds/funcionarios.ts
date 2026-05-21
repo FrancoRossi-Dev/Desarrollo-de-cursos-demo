@@ -10,6 +10,13 @@ export const seed = [
   { id:  6, numeroUnico: 20004, nombreCompleto: 'Fleitas, Miguel',            email: 'm.fleitas@ute.com.uy',     unidadId: 1, role: 'tecnico' as const, areaFormacionId: 3 },
   { id:  7, numeroUnico: 20005, nombreCompleto: 'Soria, Natalia',             email: 'n.soria@ute.com.uy',       unidadId: 2, role: 'tecnico' as const, areaFormacionId: 2 },
   { id:  8, numeroUnico: 20006, nombreCompleto: 'Varela, Diego',              email: 'd.varela@ute.com.uy',      unidadId: 1, role: 'tecnico' as const, areaFormacionId: 4 },
+  // Autoridades
+  { id: 26, numeroUnico: 10003, nombreCompleto: 'Silveira, Carmen',    email: 'c.silveira@ute.com.uy',   unidadId: 3, role: 'autoridad' as const },
+  { id: 27, numeroUnico: 10004, nombreCompleto: 'Aguirre, Rodrigo',    email: 'r.aguirre@ute.com.uy',    unidadId: 3, role: 'autoridad' as const },
+  { id: 28, numeroUnico: 10005, nombreCompleto: 'Braga, Elena',         email: 'e.braga@ute.com.uy',      unidadId: 3, role: 'autoridad' as const },
+  { id: 29, numeroUnico: 10006, nombreCompleto: 'Masoller, Hugo',       email: 'h.masoller@ute.com.uy',   unidadId: 3, role: 'autoridad' as const },
+  { id: 30, numeroUnico: 10007, nombreCompleto: 'Peñaloza, Inés',       email: 'i.penaloza@ute.com.uy',   unidadId: 3, role: 'autoridad' as const },
+  { id: 31, numeroUnico: 10008, nombreCompleto: 'Velázquez, Tomás',     email: 't.velazquez@ute.com.uy',  unidadId: 3, role: 'autoridad' as const },
   // Funcionarios
   { id:  9, numeroUnico: 30001, nombreCompleto: 'Bentancor, Martín',          email: 'm.bentancor@ute.com.uy',   unidadId: 1, role: 'funcionario' as const },
   { id: 10, numeroUnico: 30002, nombreCompleto: 'Fagúndez, Lucía',            email: 'l.fagundez@ute.com.uy',    unidadId: 1, role: 'funcionario' as const },

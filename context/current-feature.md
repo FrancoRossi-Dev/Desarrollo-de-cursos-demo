@@ -25,6 +25,9 @@ All 9 data files switched from `const X = seed` to `const X = [...seed]` (spread
 
 ## History Log
 
+### EnTratamiento — 2026-05-21
+`EnTratamiento.tsx` rebuilt as a data-display island: receives 5 typed row arrays from `admin-view.astro` (`cursosTratamiento`, `materialesTratamiento`, `impresionesTratamiento`, `almuerzosTratamiento`, `alojamientosTratamiento`) plus `totalEnTratamiento`. Each array carries `id` (object), `txId` (transaction, for dedup), all display fields, and `tecnicoId`/`tecnico` for filtering. Component renders one `admin-table` per type (only when non-empty) with "Técnico:" as the last column — no buttons or interactions. Technician filter buttons hide rows not matching the selected `tecnicoId`; the badge re-computes as `new Set(...allFilteredRows.map(r => r.txId)).size` so transactions with multiple objects (e.g. tx 6 almuerzo + alojamiento) count once; "Todos" restores the parent-supplied total. `admin-view.astro` builds all 5 arrays from `getObjetosByTipo` filtered to `estadoId === 2`, with a `formatTecnico` helper producing `"Nombre A."` format. Seeds extended: tx 16–22 (estadoId 2 in procesosGestion), objects 21–27 — now covering all 6 technicians (Rodríguez, González, Juárez, Fleitas, Soria, Varela) in treatment. Layout: `.filter-row` gets `margin-left: auto` + `gap: 0.5rem` pushing buttons to the far right; `.trat-tables` wrapper adds `gap: var(--gap-l)` between table groups; `📄` emoji replaced with `documentIcon.svg` (`section-icon` class, 14×17 px); filter button border widened to `2px`. 0 TS errors.
+
 ### Breadcrumb — 2026-05-14
 Static `Breadcrumb.tsx` component with `crumbs: { label, href? }[]` props. Ancestors render as teal links (`text-ute-teal hover:underline`), current page as plain `text-gray-500`. `text-xs`, `>` separator, full-width `bg-white border-b`. Hardcoded 5-item mock chain wired into `index.astro` between `TopBar` and body. Installed `@astrojs/check` + `typescript` dev deps; 0 type errors.
 

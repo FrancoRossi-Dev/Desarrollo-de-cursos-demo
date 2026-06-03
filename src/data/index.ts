@@ -8,8 +8,8 @@ export { getUnidades, getUnidadById }                            from './unidade
 
 // FuncionarioUTE
 export type { FuncionarioUTE, FuncionarioRole }                  from './funcionarios';
-export { getFuncionarios, getFuncionarioById, getTecnicos,
-         getTecnicosDesarrollo }                                  from './funcionarios';
+export { getFuncionarios, getFuncionarioById,
+         getTecnicosDesarrollo, getManagersDesarrollo }           from './funcionarios';
 
 // Empresa
 export type { Empresa, EmpresaContacto }                         from './empresas';
@@ -45,3 +45,7 @@ export { getObjetosCompra, getObjetoById, getObjetosByTipo,
 // Documentos
 export type { HojaServicio, EntradaMercancia }                   from './documentos';
 export { getHojasServicio, getEntradasMercancia }                from './documentos';
+
+// Vencimientos (recurring purchase tracker)
+export type { Vencimiento, UrgenciaNivel }                       from './vencimientos';
+export { getVencimientos, getVencimientoById }                   from './vencimientos';

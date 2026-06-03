@@ -1,7 +1,13 @@
 {
   "permissions": {
     "allow": [
-      "PowerShell(Get-ChildItem *)"
+      "PowerShell(Get-ChildItem *)",
+      "Bash(Get-ChildItem -Path \"c:\\\\code\\\\intranetMockup\" -Recurse -Force)",
+      "Bash(Select-Object -First 100)",
+      "Bash(Format-Table FullName)",
+      "Bash(npm install *)",
+      "Bash(node -e \"require\\('playwright'\\)\")",
+      "Bash(npx playwright *)"
     ]
   }
 }

@@ -1,9 +1,10 @@
 import { useState } from 'react';
+import { useStore } from '@nanostores/react';
+import { $objetosCompra } from '../../stores/data';
 import type { ObjetoCompra, ObjetoCompraTipo } from '../../data/objetosCompra';
 import ObjetoCompraForm, { type TxOption, type EmpOption } from './ObjetoCompraForm';
 
 interface Props {
-  initial: ObjetoCompra[];
   transacciones: TxOption[];
   empresas: EmpOption[];
 }
@@ -26,9 +27,8 @@ const TIPO_COLORS: Record<ObjetoCompraTipo, string> = {
 
 type Mode = 'list' | 'create' | 'edit';
 
-export default function ObjetosCompraManager({ initial, transacciones, empresas }: Props) {
-  const [items, setItems] = useState<ObjetoCompra[]>(initial);
-  const [nextId, setNextId] = useState(() => Math.max(...initial.map((o) => o.id), 0) + 1);
+export default function ObjetosCompraManager({ transacciones, empresas }: Props) {
+  const items = useStore($objetosCompra);
   const [mode, setMode] = useState<Mode>('list');
   const [editingId, setEditingId] = useState<number | null>(null);
   const [filterTipo, setFilterTipo] = useState<ObjetoCompraTipo | 'todos'>('todos');
@@ -41,21 +41,23 @@ export default function ObjetosCompraManager({ initial, transacciones, empresas 
     : items.filter((o) => o.tipo === filterTipo);
 
   function handleCreate(draft: Omit<ObjetoCompra, 'id'>) {
-    const nuevo = { ...draft, id: nextId } as ObjetoCompra;
-    setItems((prev) => [...prev, nuevo]);
-    setNextId((n) => n + 1);
+    const current = $objetosCompra.get();
+    const newId = Math.max(...current.map((o) => o.id), 0) + 1;
+    $objetosCompra.set([...current, { ...draft, id: newId } as ObjetoCompra]);
     setMode('list');
   }
 
   function handleUpdate(draft: Omit<ObjetoCompra, 'id'>) {
     if (editingId === null) return;
-    setItems((prev) => prev.map((o) => (o.id === editingId ? ({ ...draft, id: editingId } as ObjetoCompra) : o)));
+    $objetosCompra.set(
+      $objetosCompra.get().map((o) => (o.id === editingId ? ({ ...draft, id: editingId } as ObjetoCompra) : o)),
+    );
     setMode('list');
     setEditingId(null);
   }
 
   function handleDelete(id: number) {
-    setItems((prev) => prev.filter((o) => o.id !== id));
+    $objetosCompra.set($objetosCompra.get().filter((o) => o.id !== id));
     setDeleteConfirm(null);
   }
 

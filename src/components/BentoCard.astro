@@ -2,9 +2,10 @@
 interface Props {
   cols?: 1 | 2 | 3 | 4;
   class?: string;
+  id?: string;
 }
 
-const { cols = 1, class: className = '' } = Astro.props;
+const { cols = 1, class: className = '', id } = Astro.props;
 
 const colSpan = {
   1: 'col-span-1',
@@ -14,6 +15,6 @@ const colSpan = {
 } as const;
 ---
 
-<section class={`bento-card ${colSpan[cols]} ${className}`.trim()}>
+<section id={id} class={`bento-card ${colSpan[cols]} ${className}`.trim()}>
   <slot />
 </section>

@@ -6,7 +6,7 @@ export interface Transaccion {
   fechaNecesidad: string;            // DD/MM/YYYY
   areaId: number;                    // FK → AreaFormacion (área solicitante)
   solicitanteId: number;             // FK → FuncionarioUTE
-  tecnicoId: number;                 // FK → FuncionarioUTE (role='tecnico')
+  tecnicoId: number;                 // FK → FuncionarioUTE (role='tecnicoDesarrollo')
   justificacionGasto: string;
   justificacionUnicoProveedor?: string;
   autorizadoPor?: string;

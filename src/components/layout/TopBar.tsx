@@ -1,13 +1,14 @@
 import { ChevronDown, Search } from 'lucide-react';
 
 interface TopBarProps {
-  userName: string;
+  userName?: string;
   subsiteName?: string;
 }
 
-export default function TopBar({ userName, subsiteName = 'Desarrollo de cursos' }: TopBarProps) {
+export default function TopBar({ userName = 'Usuario', subsiteName = 'Desarrollo de cursos' }: TopBarProps) {
   return (
     <nav className="bg-surface-section border-b border-surface-bg shadow-sm">
+      <div style={{ maxWidth: '90rem', margin: '0 auto' }}>
       <div className="relative flex items-center justify-between px-l py-s h-12">
 
         <div className="flex items-center gap-s z-10">
@@ -32,6 +33,7 @@ export default function TopBar({ userName, subsiteName = 'Desarrollo de cursos' 
           <ChevronDown className="w-4 h-4 text-text-secondary" />
         </div>
 
+      </div>
       </div>
     </nav>
   );

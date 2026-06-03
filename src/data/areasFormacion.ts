@@ -7,7 +7,7 @@ export interface AreaFormacion {
 
 const areasFormacion: AreaFormacion[] = [...seed];
 
-export function getAreas(): AreaFormacion[] {
+export async function getAreas(): Promise<AreaFormacion[]> {
   return areasFormacion;
 }
 

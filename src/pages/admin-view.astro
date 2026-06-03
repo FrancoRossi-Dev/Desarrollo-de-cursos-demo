@@ -1,288 +1,87 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import BentoCard from '../components/BentoCard.astro';
-import ObjetosCompraManager from '../components/compras/ObjetosCompraManager';
-import StatusGrid from '../components/adminDashboard/StatusGrid.astro';
+import StatusGrid from '../components/adminDashboard/StatusGrid';
 import VencimientosResumen from '../components/adminDashboard/VencimientosResumen.astro';
 import PendienteAsignacion from '../components/adminDashboard/PendienteAsignacion';
 import HeroCard from '../components/adminDashboard/HeroCard.astro';
 import UtilButtons from '../components/adminDashboard/UtilButtons.astro';
 import EnTratamiento from '../components/adminDashboard/EnTratamiento';
-import TodasTransacciones from '../components/adminDashboard/TodasTransacciones.astro';
-import ProximosVencimientos from '../components/adminDashboard/ProximosVencimientos.astro';
+import TodasTransacciones from '../components/adminDashboard/TodasTransacciones';
+import ProximosVencimientosPanel from '../components/adminDashboard/ProximosVencimientosPanel';
+import type { VencimientoRow } from '../components/adminDashboard/ProximosVencimientosPanel';
+import AdminAccessGuard from '../components/AdminAccessGuard';
 import {
   getObjetosCompra,
-  getObjetosByTipo,
-  type ObjetoCompra,
   type ObjetoCompraTipo,
 } from '../data/objetosCompra';
 import { getTransacciones } from '../data/transacciones';
 import { getProcesos, getProcesoByTransaccion } from '../data/procesosGestion';
-import { getFuncionarioById, getTecnicos } from '../data/funcionarios';
-import { getAreaById } from '../data/areasFormacion';
-import { getEmpresas } from '../data/empresas';
+import { getFuncionarioById, getFuncionarios, getTecnicosDesarrollo } from '../data/funcionarios';
+import { getAreaById, getAreas } from '../data/areasFormacion';
+import { getVencimientos } from '../data/vencimientos';
+
+const role           = Astro.locals.role;
+const funcionarioId  = Astro.locals.funcionarioId;
+const isTecnico      = role === 'tecnicoDesarrollo';
 
 const crumbs = [
-  { label: 'Gestión Humana', href: '#' },
-  { label: 'G.S. Desarrollo de Personas', href: '#' },
-  { label: 'Formación', href: '#' },
-  { label: 'Sitio interno', href: '#' },
-  { label: 'Desarrollo de cursos' },
+  { label: 'Gestión Humana' },
+  { label: 'G.S. Desarrollo de Personas' },
+  { label: 'Formación' },
+  { label: 'Sitio interno', href: '/' },
+  { label: 'Desarrollo de cursos', href: '/user-view' },
+  { label: 'Tablero de administración' },
 ];
 
 // ── Data layer calls ────────────────────────────────────────────────────────
 const transacciones = getTransacciones();
 const procesos      = getProcesos();
 const allObjetos    = getObjetosCompra();
-const empresas      = getEmpresas();
+const funcionarios  = await getFuncionarios();
+const tecnicos      = await getTecnicosDesarrollo();
+const areas         = await getAreas();
 
 // Build a fast lookup: transaccionId → estadoId
 const estadoPorTx = new Map(procesos.map((p) => [p.transaccionId, p.estadoId]));
 
-// ── Status summary ──────────────────────────────────────────────────────────
-interface StatusRow { label: string; pendientes: number; tratamiento: number; }
+// ── Vencimientos (recurring purchase tracker) ────────────────────────────────
+const rawVencimientos = getVencimientos();
 
-function countByEstado(tipoObjetos: ObjetoCompra[]): { pendientes: number; tratamiento: number } {
-  let pendientes = 0;
-  let tratamiento = 0;
-  for (const o of tipoObjetos) {
-    const e = estadoPorTx.get(o.transaccionId);
-    if (e === 1) pendientes++;
-    if (e === 2) tratamiento++;
-  }
-  return { pendientes, tratamiento };
-}
+const vencimientosRows: VencimientoRow[] = rawVencimientos.map((v) => {
+  const tec = getFuncionarioById(v.tecnicoId);
+  const area = getAreaById(v.areaId);
+  return {
+    id: v.id,
+    nombreServicio: v.nombreServicio,
+    nroCompra: v.nroCompra,
+    area: area?.nombre ?? '—',
+    tecnico: tec ? formatTecnico(tec.nombreCompleto) : '—',
+    tecnicoId: v.tecnicoId,
+    fechaVencimiento: v.fechaVencimiento,
+    urgencia: v.urgencia,
+  };
+});
 
-const statusData: StatusRow[] = [
-  { label: 'Cursos',           ...countByEstado(getObjetosByTipo('curso')) },
-  { label: 'Materiales',       ...countByEstado(getObjetosByTipo('material')) },
-  { label: 'Impresiones',      ...countByEstado(getObjetosByTipo('impresion')) },
-  { label: 'Alojamiento',      ...countByEstado(getObjetosByTipo('alojamiento')) },
-  { label: 'Almuerzo',         ...countByEstado(getObjetosByTipo('almuerzo')) },
-];
-
-// ── Vencimientos ────────────────────────────────────────────────────────────
-function parseFecha(str: string): Date {
-  const [d, m, y] = str.split('/').map(Number);
-  return new Date(y, m - 1, d);
-}
-const today = new Date();
-today.setHours(0, 0, 0, 0);
-const MS_PER_DAY = 1000 * 60 * 60 * 24;
-
-const vencimientos = transacciones.reduce(
-  (acc, t) => {
-    const estadoId = estadoPorTx.get(t.id);
-    if (!estadoId || estadoId > 2) return acc;          // skip aprobado/rechazado
-    const days = Math.ceil((parseFecha(t.fechaNecesidad).getTime() - today.getTime()) / MS_PER_DAY);
-    if (days <= 7)        acc.inminentes++;
-    else if (days <= 30)  acc.proximos++;
-    else                  acc.lejanos++;
-    return acc;
-  },
-  { inminentes: 0, proximos: 0, lejanos: 0 },
-);
-
-// ── Pending tables ──────────────────────────────────────────────────────────
-interface CursoRow {
-  id: number;
-  objeto: string;
-  solicitado: string;
-  area: string;
-  ingreso: string;
-  costo: string;
-  necesidad: string;
-  proveedor: boolean;
-}
-
-interface AlmuerzoRow {
-  id: number;
-  objeto: string;
-  solicitado: string;
-  area: string;
-  ingreso: string;
-  participantes: number;
-  lugar: string;
-  necesidad: string;
-}
+const vencimientos = {
+  inminentes: rawVencimientos.filter((v) => v.urgencia === 'inminente').length,
+  proximos:   rawVencimientos.filter((v) => v.urgencia === 'proximo').length,
+  lejanos:    rawVencimientos.filter((v) => v.urgencia === 'lejano').length,
+};
 
 function txById(id: number) { return transacciones.find((t) => t.id === id); }
 
 function formatTecnico(nombreCompleto: string): string {
   const [apellido, nombre] = nombreCompleto.split(',');
   const firstName = nombre?.trim().split(' ')[0] ?? '';
-  const lastInitial = apellido?.charAt(0) ?? '';
+  const lastInitial = apellido?.trim().charAt(0) ?? '';
   return `${firstName} ${lastInitial}.`;
 }
 
-const cursosPendientes: CursoRow[] = getObjetosByTipo('curso')
-  .filter((o) => estadoPorTx.get(o.transaccionId) === 1)
-  .map((o) => {
-    const tx = txById(o.transaccionId)!;
-    return {
-      id:        o.transaccionId,
-      objeto:    o.nombre,
-      solicitado: getFuncionarioById(tx.solicitanteId)?.nombreCompleto ?? '—',
-      area:      getAreaById(tx.areaId)?.nombre ?? '—',
-      ingreso:   tx.fechaIngreso,
-      costo:     `U$d ${o.costoTotal.toLocaleString('es-UY')}`,
-      necesidad: tx.fechaNecesidad,
-      proveedor: o.empresaId !== undefined,
-    };
-  });
-
-const materialesPendientes: CursoRow[] = getObjetosByTipo('material')
-  .filter((o) => estadoPorTx.get(o.transaccionId) === 1)
-  .map((o) => {
-    const tx = txById(o.transaccionId)!;
-    return {
-      id:        o.transaccionId,
-      objeto:    o.nombre,
-      solicitado: getFuncionarioById(tx.solicitanteId)?.nombreCompleto ?? '—',
-      area:      getAreaById(tx.areaId)?.nombre ?? '—',
-      ingreso:   tx.fechaIngreso,
-      costo:     `U$d ${o.costoTotal.toLocaleString('es-UY')}`,
-      necesidad: tx.fechaNecesidad,
-      proveedor: o.empresaId !== undefined,
-    };
-  });
-
-const almuerzosPendientes: AlmuerzoRow[] = getObjetosByTipo('almuerzo')
-  .filter((o) => estadoPorTx.get(o.transaccionId) === 1)
-  .map((o) => {
-    const tx = txById(o.transaccionId)!;
-    return {
-      id:           o.transaccionId,
-      objeto:       o.nombre,
-      solicitado:   getFuncionarioById(tx.solicitanteId)?.nombreCompleto ?? '—',
-      area:         getAreaById(tx.areaId)?.nombre ?? '—',
-      ingreso:      tx.fechaIngreso,
-      participantes: o.participanteIds?.length ?? 0,
-      lugar:        o.lugar,
-      necesidad:    tx.fechaNecesidad,
-    };
-  });
-
-const tecnicosPendiente = getTecnicos().map((f) => ({
+const tecnicosPendiente = tecnicos.map((f) => ({
   id: f.id,
   nombre: f.nombreCompleto,
 }));
-
-// ── En tratamiento tables ────────────────────────────────────────────────────
-interface TratBaseRow {
-  id: number; txId: number; objeto: string; solicitado: string; area: string;
-  ingreso: string; costo: string; necesidad: string; proveedor: boolean;
-  tecnicoId: number; tecnico: string;
-}
-interface TratImpresionRow {
-  id: number; txId: number; objeto: string; solicitado: string; area: string;
-  ingreso: string; costo: string; cantidad: number;
-  tecnicoId: number; tecnico: string;
-}
-interface TratAlmuerzoRow {
-  id: number; txId: number; objeto: string; solicitado: string; area: string;
-  ingreso: string; participantes: number; lugar: string; necesidad: string;
-  tecnicoId: number; tecnico: string;
-}
-interface TratAlojamientoRow {
-  id: number; txId: number; objeto: string; solicitado: string; area: string;
-  fechaIngreso: string; fechaEgreso: string; costo: string;
-  tecnicoId: number; tecnico: string;
-}
-
-const cursosTratamiento: TratBaseRow[] = getObjetosByTipo('curso')
-  .filter((o) => estadoPorTx.get(o.transaccionId) === 2)
-  .map((o) => {
-    const tx = txById(o.transaccionId)!;
-    const tec = getFuncionarioById(tx.tecnicoId);
-    return {
-      id: o.id, txId: o.transaccionId, objeto: o.nombre,
-      solicitado: getFuncionarioById(tx.solicitanteId)?.nombreCompleto ?? '—',
-      area: getAreaById(tx.areaId)?.nombre ?? '—',
-      ingreso: tx.fechaIngreso,
-      costo: `U$d ${o.costoTotal.toLocaleString('es-UY')}`,
-      necesidad: tx.fechaNecesidad,
-      proveedor: o.empresaId !== undefined,
-      tecnicoId: tx.tecnicoId,
-      tecnico: tec ? formatTecnico(tec.nombreCompleto) : '—',
-    };
-  });
-
-const materialesTratamiento: TratBaseRow[] = getObjetosByTipo('material')
-  .filter((o) => estadoPorTx.get(o.transaccionId) === 2)
-  .map((o) => {
-    const tx = txById(o.transaccionId)!;
-    const tec = getFuncionarioById(tx.tecnicoId);
-    return {
-      id: o.id, txId: o.transaccionId, objeto: o.nombre,
-      solicitado: getFuncionarioById(tx.solicitanteId)?.nombreCompleto ?? '—',
-      area: getAreaById(tx.areaId)?.nombre ?? '—',
-      ingreso: tx.fechaIngreso,
-      costo: `U$d ${o.costoTotal.toLocaleString('es-UY')}`,
-      necesidad: tx.fechaNecesidad,
-      proveedor: o.empresaId !== undefined,
-      tecnicoId: tx.tecnicoId,
-      tecnico: tec ? formatTecnico(tec.nombreCompleto) : '—',
-    };
-  });
-
-const impresionesTratamiento: TratImpresionRow[] = getObjetosByTipo('impresion')
-  .filter((o) => estadoPorTx.get(o.transaccionId) === 2)
-  .map((o) => {
-    const tx = txById(o.transaccionId)!;
-    const tec = getFuncionarioById(tx.tecnicoId);
-    return {
-      id: o.id, txId: o.transaccionId,
-      objeto: o.nombre,
-      solicitado: getFuncionarioById(tx.solicitanteId)?.nombreCompleto ?? '—',
-      area: getAreaById(tx.areaId)?.nombre ?? '—',
-      ingreso: tx.fechaIngreso,
-      costo: `U$d ${o.costoTotal.toLocaleString('es-UY')}`,
-      cantidad: o.cantidad,
-      tecnicoId: tx.tecnicoId,
-      tecnico: tec ? formatTecnico(tec.nombreCompleto) : '—',
-    };
-  });
-
-const almuerzosTratamiento: TratAlmuerzoRow[] = getObjetosByTipo('almuerzo')
-  .filter((o) => estadoPorTx.get(o.transaccionId) === 2)
-  .map((o) => {
-    const tx = txById(o.transaccionId)!;
-    const tec = getFuncionarioById(tx.tecnicoId);
-    return {
-      id: o.id, txId: o.transaccionId,
-      objeto: o.nombre,
-      solicitado: getFuncionarioById(tx.solicitanteId)?.nombreCompleto ?? '—',
-      area: getAreaById(tx.areaId)?.nombre ?? '—',
-      ingreso: tx.fechaIngreso,
-      participantes: o.participanteIds?.length ?? 0,
-      lugar: o.lugar,
-      necesidad: tx.fechaNecesidad,
-      tecnicoId: tx.tecnicoId,
-      tecnico: tec ? formatTecnico(tec.nombreCompleto) : '—',
-    };
-  });
-
-const alojamientosTratamiento: TratAlojamientoRow[] = getObjetosByTipo('alojamiento')
-  .filter((o) => estadoPorTx.get(o.transaccionId) === 2)
-  .map((o) => {
-    const tx = txById(o.transaccionId)!;
-    const tec = getFuncionarioById(tx.tecnicoId);
-    return {
-      id: o.id, txId: o.transaccionId,
-      objeto: o.nombre,
-      solicitado: getFuncionarioById(tx.solicitanteId)?.nombreCompleto ?? '—',
-      area: getAreaById(tx.areaId)?.nombre ?? '—',
-      fechaIngreso: o.fechaIngreso,
-      fechaEgreso: o.fechaEgreso,
-      costo: `U$d ${o.costoTotal.toLocaleString('es-UY')}`,
-      tecnicoId: tx.tecnicoId,
-      tecnico: tec ? formatTecnico(tec.nombreCompleto) : '—',
-    };
-  });
-
-// ── Total en tratamiento count (for badge) ──────────────────────────────────
-const totalEnTratamiento = procesos.filter((p) => p.estadoId === 2).length;
 
 // ── Todas las transacciones (estadoId ≤ 2, excluye aprobado/rechazado) ──────
 export interface TodasRow {
@@ -300,11 +99,15 @@ export interface TodasRow {
   estado: string;
 }
 
-const todasRows: TodasRow[] = allObjetos
+const todasRows: TodasRow[] = (isTecnico
+  ? allObjetos.filter((o) => txById(o.transaccionId)?.tecnicoId === funcionarioId)
+  : allObjetos
+)
   .filter((o) => {
     const e = estadoPorTx.get(o.transaccionId);
-    return e !== undefined && e <= 2;
+    return e !== undefined && e <= 3;
   })
+
   .map((o) => {
     const tx = txById(o.transaccionId)!;
     const proceso = getProcesoByTransaccion(o.transaccionId);
@@ -321,24 +124,21 @@ const todasRows: TodasRow[] = allObjetos
       pendienteDe: autoridad?.nombreCompleto ?? '—',
       responsable: getFuncionarioById(tx.tecnicoId)?.nombreCompleto ?? '—',
       responsableId: tx.tecnicoId,
-      estado: proceso ? (estadoPorTx.get(o.transaccionId) === 1 ? 'Pendiente' : 'En tratamiento') : '—',
+      estado: proceso
+        ? estadoPorTx.get(o.transaccionId) === 1 ? 'Pendiente'
+        : estadoPorTx.get(o.transaccionId) === 2 ? 'Delegado'
+        : 'En tratamiento'
+        : '—',
     };
   });
 
-// ── Props for CRUD island ───────────────────────────────────────────────────
-const objetosParaIsland = allObjetos;
-const transaccionesParaIsland = transacciones.map((t) => ({
-  id: t.id,
-  label: `Tx #${t.id} — ${getFuncionarioById(t.solicitanteId)?.nombreCompleto ?? '?'} (${t.fechaIngreso})`,
-}));
-const empresasParaIsland = empresas.map((e) => ({ id: e.id, nombre: e.nombre }));
 ---
 
 <BaseLayout
   title="UTE — Desarrollo de cursos"
   crumbs={crumbs}
-  userName="Rossi Vázquez, Franco"
 >
+  <AdminAccessGuard client:load />
   <div class="grid grid-cols-4 gap-l">
 
     <!-- Fila 1: Encabezado + Utilidades -->
@@ -352,7 +152,7 @@ const empresasParaIsland = empresas.map((e) => ({ id: e.id, nombre: e.nombre }))
 
     <!-- Fila 2: Estado general + Vencimientos resumen -->
     <BentoCard cols={3}>
-      <StatusGrid statusData={statusData} />
+      <StatusGrid client:load initialRole={role} initialFuncionarioId={funcionarioId} />
     </BentoCard>
 
     <BentoCard cols={1}>
@@ -363,51 +163,40 @@ const empresasParaIsland = empresas.map((e) => ({ id: e.id, nombre: e.nombre }))
       />
     </BentoCard>
 
-    <!-- Fila 3: Pendiente asignación -->
-    <BentoCard cols={4}>
-      <PendienteAsignacion
-        client:load
-        cursosPendientes={cursosPendientes}
-        materialesPendientes={materialesPendientes}
-        almuerzosPendientes={almuerzosPendientes}
-        tecnicos={tecnicosPendiente}
-      />
-    </BentoCard>
+    <!-- Fila 3: Pendiente asignación (manager only) -->
+    {!isTecnico && (
+      <BentoCard cols={4}>
+        <PendienteAsignacion
+          client:load
+          tecnicos={tecnicosPendiente}
+          funcionarios={funcionarios}
+          areas={areas}
+        />
+      </BentoCard>
+    )}
 
     <!-- Fila 4: En tratamiento (plegable, React island) -->
-    <BentoCard cols={4}>
+    <BentoCard cols={4} id="sec-tratamiento">
       <EnTratamiento
         client:load
-        totalEnTratamiento={totalEnTratamiento}
-        cursosTratamiento={cursosTratamiento}
-        materialesTratamiento={materialesTratamiento}
-        impresionesTratamiento={impresionesTratamiento}
-        almuerzosTratamiento={almuerzosTratamiento}
-        alojamientosTratamiento={alojamientosTratamiento}
+        tecnicos={tecnicos}
+        funcionarios={funcionarios}
+        areas={areas}
+        initialRole={role}
+        initialFuncionarioId={funcionarioId}
       />
     </BentoCard>
 
     <!-- Fila 5: Todas las transacciones (plegable) -->
     <BentoCard cols={4}>
-      <TodasTransacciones todasRows={todasRows} />
+      <TodasTransacciones client:load todasRows={todasRows} />
     </BentoCard>
 
     <!-- Fila 6: Próximos vencimientos (plegable) -->
-    <BentoCard cols={4}>
-      <ProximosVencimientos
-        inminentes={vencimientos.inminentes}
-        proximos={vencimientos.proximos}
-        lejanos={vencimientos.lejanos}
-      />
-    </BentoCard>
-
-    <!-- Fila 7: Gestor de objetos de compra (CRUD) -->
-    <BentoCard cols={4}>
-      <ObjetosCompraManager
+    <BentoCard cols={4} id="sec-vencimientos">
+      <ProximosVencimientosPanel
         client:load
-        initial={objetosParaIsland}
-        transacciones={transaccionesParaIsland}
-        empresas={empresasParaIsland}
+        rows={vencimientosRows}
       />
     </BentoCard>
 

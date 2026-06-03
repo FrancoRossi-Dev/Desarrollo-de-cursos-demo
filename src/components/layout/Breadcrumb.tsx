@@ -9,7 +9,7 @@ interface BreadcrumbProps {
 
 export default function Breadcrumb({ crumbs }: BreadcrumbProps) {
   return (
-    <nav className="px-l py-s flex items-center gap-xs flex-wrap">
+    <nav className="px-section py-s flex items-center gap-xs flex-wrap">
       {crumbs.map((crumb, i) => {
         const isLast = i === crumbs.length - 1;
         return (

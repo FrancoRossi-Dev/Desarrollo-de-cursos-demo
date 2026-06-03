@@ -1,59 +1,36 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import BentoCard from '../components/BentoCard.astro';
-
-const crumbs = [
-  { label: 'Gestión Humana', href: '#' },
-  { label: 'G.S. Desarrollo de Personas', href: '#' },
-  { label: 'Formación', href: '#' },
-  { label: 'Sitio interno', href: '#' },
-  { label: 'Desarrollo de cursos' },
-];
+import RoleCards from '../components/RoleCards';
 ---
 
 <BaseLayout
-  title="UTE — Desarrollo de Cursos"
-  crumbs={crumbs}
-  userName="Rossi Vázquez, Franco"
+  title="UTE — Gestor de solicitudes de compra"
+  crumbs={[]}
 >
   <div class="grid grid-cols-4 gap-l">
 
-    <BentoCard cols={3}>
-      <div class="bento-title-row">
-        <span>📋</span>
-        <h2>Accesos rápidos</h2>
-      </div>
-      <p>Contenido de ejemplo para la sección principal. Aquí irán los accesos directos y botones de acción.</p>
+    <BentoCard cols={4} class="bento-hero">
+      <h1>Gestor de solicitudes de compra</h1>
+      <p class="hero-subtitle">Desarrollo de Cursos &nbsp;·&nbsp; UTE</p>
+      <p class="hero-desc">
+        Demo interactiva. Seleccioná un perfil para explorar el sistema desde su perspectiva.
+      </p>
     </BentoCard>
 
-    <BentoCard cols={1}>
-      <div class="bento-title-row">
-        <h2>Información</h2>
-      </div>
-      <p>Sección lateral de prueba.</p>
-    </BentoCard>
-
-    <BentoCard cols={2}>
-      <div class="bento-title-row">
-        <span>📊</span>
-        <h2>Tabla de datos</h2>
-      </div>
-      <p>Segunda sección con contenido de prueba. Hover sobre esta tarjeta para ver el borde naranja.</p>
-    </BentoCard>
-
-    <BentoCard cols={1}>
-      <div class="bento-title-row">
-        <h2>Distribución</h2>
-      </div>
-      <p>Tarjeta lateral segunda fila.</p>
-    </BentoCard>
-
-    <BentoCard cols={1}>
-      <div class="bento-title-row">
-        <h2>Estado</h2>
-      </div>
-      <p>Tarjeta pequeña.</p>
+    <BentoCard cols={4}>
+      <RoleCards client:load />
     </BentoCard>
 
   </div>
 </BaseLayout>
+
+<style>
+  .hero-desc {
+    color: var(--color-surface-identity-text);
+    font-size: var(--font-size-sm);
+    opacity: 0.8;
+    margin-top: var(--gap-xs);
+    max-width: 48ch;
+  }
+</style>

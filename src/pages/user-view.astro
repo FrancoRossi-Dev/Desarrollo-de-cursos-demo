@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BentoCard from '../components/BentoCard.astro';
+import UserHeroCard from '../components/userDashboard/UserHeroCard.astro';
+import UserQuickActionsIsland from '../components/userDashboard/UserQuickActionsIsland';
+import SolicitudButtons from '../components/userDashboard/SolicitudButtons';
+import MisSolicitudesPanel from '../components/userDashboard/MisSolicitudesPanel';
+import SolicitudesAreaPanel from '../components/userDashboard/SolicitudesAreaPanel';
+import { getFuncionarios } from '../data/funcionarios';
+import { getAreas } from '../data/areasFormacion';
+import { getEmpresas } from '../data/empresas';
+
+const funcionarios = await getFuncionarios();
+const areas        = await getAreas();
+const empresas     = await getEmpresas();
+
+const crumbs = [
+  { label: 'Gestión Humana' },
+  { label: 'G.S. Desarrollo de Personas' },
+  { label: 'Formación' },
+  { label: 'Sitio interno', href: '/' },
+  { label: 'Desarrollo de cursos' },
+];
+---
+
+<BaseLayout
+  title="Desarrollo de cursos"
+  crumbs={crumbs}
+  userName="Bentancor, Martín"
+>
+  <div class="grid grid-cols-4 gap-l">
+
+    <!-- Fila 1-2: Encabezado + Botones CTA | Acciones rápidas (span 2 filas) -->
+    <BentoCard cols={3} class="bento-hero">
+      <UserHeroCard />
+    </BentoCard>
+
+    <BentoCard cols={1} class="row-span-2">
+      <UserQuickActionsIsland client:load />
+    </BentoCard>
+
+    <BentoCard cols={3}>
+      <SolicitudButtons client:load areas={areas} empresas={empresas} />
+    </BentoCard>
+
+    <!-- Fila 3: Mis solicitudes activas -->
+    <BentoCard cols={4} id="sec-mis-solicitudes">
+      <MisSolicitudesPanel client:load funcionarios={funcionarios} areas={areas} empresas={empresas} />
+    </BentoCard>
+
+    <!-- Fila 3: Solicitudes de mi área -->
+    <BentoCard cols={4} id="sec-solicitudes-area">
+      <SolicitudesAreaPanel client:load funcionarios={funcionarios} />
+    </BentoCard>
+
+  </div>
+</BaseLayout>

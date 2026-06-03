@@ -1,6 +1,7 @@
 ---
 import TopBar from '../components/layout/TopBar';
 import Breadcrumb from '../components/layout/Breadcrumb';
+import DemoControls from '../components/DemoControls';
 import '../styles/global.css';
 
 interface Props {
@@ -9,7 +10,8 @@ interface Props {
   userName?: string;
 }
 
-const { title, crumbs = [], userName = 'Usuario' } = Astro.props;
+const { title, crumbs = [] } = Astro.props;
+const userName = Astro.locals.userName ?? 'Usuario';
 ---
 
 <html lang="es">
@@ -29,9 +31,10 @@ const { title, crumbs = [], userName = 'Usuario' } = Astro.props;
   </head>
   <body>
     <TopBar userName={userName} />
-    {crumbs.length > 0 && <Breadcrumb crumbs={crumbs} />}
+    {crumbs.length > 0 && <div class="breadcrumb-row"><Breadcrumb crumbs={crumbs} /></div>}
     <main class="page-container">
       <slot />
     </main>
+    <DemoControls client:load />
   </body>
 </html>

@@ -16,7 +16,7 @@ export interface Empresa {
 
 const empresas: Empresa[] = [...seed];
 
-export function getEmpresas(): Empresa[] {
+export async function getEmpresas(): Promise<Empresa[]> {
   return empresas;
 }
 

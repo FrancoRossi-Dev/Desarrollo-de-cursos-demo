@@ -1,7 +1,23 @@
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
+import { useStore } from '@nanostores/react';
+import { $procesosGestion, $transacciones, $objetosCompra, $recentTxIds } from '../../stores/data';
+import type { FuncionarioUTE } from '../../data/funcionarios';
+import type { AreaFormacion } from '../../data/areasFormacion';
+import type { CursoObj, MaterialObj, AlmuerzoObj } from '../../data/objetosCompra';
+
+interface TecnicoOption {
+  id: number;
+  nombre: string;
+}
+
+interface Props {
+  tecnicos: TecnicoOption[];
+  funcionarios: FuncionarioUTE[];
+  areas: AreaFormacion[];
+}
 
 interface CursoRow {
-  id: number;
+  id: number; // transaccionId
   objeto: string;
   solicitado: string;
   area: string;
@@ -12,7 +28,7 @@ interface CursoRow {
 }
 
 interface AlmuerzoRow {
-  id: number;
+  id: number; // transaccionId
   objeto: string;
   solicitado: string;
   area: string;
@@ -22,34 +38,73 @@ interface AlmuerzoRow {
   necesidad: string;
 }
 
-interface TecnicoOption {
-  id: number;
-  nombre: string;
-}
-
-interface Props {
-  cursosPendientes: CursoRow[];
-  materialesPendientes: CursoRow[];
-  almuerzosPendientes: AlmuerzoRow[];
-  tecnicos: TecnicoOption[];
-}
-
 type ModalItem =
   | { type: 'curso' | 'material'; row: CursoRow }
   | { type: 'almuerzo'; row: AlmuerzoRow };
 
-export default function PendienteAsignacion({
-  cursosPendientes,
-  materialesPendientes,
-  almuerzosPendientes,
-  tecnicos,
-}: Props) {
-  const [cursos, setCursos] = useState(cursosPendientes);
-  const [materiales, setMateriales] = useState(materialesPendientes);
-  const [almuerzos, setAlmuerzos] = useState(almuerzosPendientes);
+export default function PendienteAsignacion({ tecnicos, funcionarios, areas }: Props) {
+  const pgs = useStore($procesosGestion);
+  const txs = useStore($transacciones);
+  const objetos = useStore($objetosCompra);
+  const recentIds = new Set(useStore($recentTxIds));
+
+  const funcById = useMemo(() => new Map(funcionarios.map((f) => [f.id, f])), [funcionarios]);
+  const areaById = useMemo(() => new Map(areas.map((a) => [a.id, a])), [areas]);
 
   const [modal, setModal] = useState<ModalItem | null>(null);
   const [tecnicoId, setTecnicoId] = useState<number>(tecnicos[0]?.id ?? 0);
+
+  const pendingTxIds = new Set(
+    pgs.filter((p) => p.estadoId === 1).map((p) => p.transaccionId),
+  );
+
+  const cursos: CursoRow[] = (objetos.filter(
+    (o): o is CursoObj => o.tipo === 'curso' && pendingTxIds.has(o.transaccionId),
+  ) as CursoObj[]).map((o) => {
+    const tx = txs.find((t) => t.id === o.transaccionId)!;
+    return {
+      id: o.transaccionId,
+      objeto: o.nombre,
+      solicitado: funcById.get(tx.solicitanteId)?.nombreCompleto ?? '—',
+      area: areaById.get(tx.areaId)?.nombre ?? '—',
+      ingreso: tx.fechaIngreso,
+      costo: `U$d ${o.costoTotal.toLocaleString('es-UY')}`,
+      necesidad: tx.fechaNecesidad,
+      proveedor: o.empresaId !== undefined,
+    };
+  });
+
+  const materiales: CursoRow[] = (objetos.filter(
+    (o): o is MaterialObj => o.tipo === 'material' && pendingTxIds.has(o.transaccionId),
+  ) as MaterialObj[]).map((o) => {
+    const tx = txs.find((t) => t.id === o.transaccionId)!;
+    return {
+      id: o.transaccionId,
+      objeto: o.nombre,
+      solicitado: funcById.get(tx.solicitanteId)?.nombreCompleto ?? '—',
+      area: areaById.get(tx.areaId)?.nombre ?? '—',
+      ingreso: tx.fechaIngreso,
+      costo: `U$d ${o.costoTotal.toLocaleString('es-UY')}`,
+      necesidad: tx.fechaNecesidad,
+      proveedor: o.empresaId !== undefined,
+    };
+  });
+
+  const almuerzos: AlmuerzoRow[] = (objetos.filter(
+    (o): o is AlmuerzoObj => o.tipo === 'almuerzo' && pendingTxIds.has(o.transaccionId),
+  ) as AlmuerzoObj[]).map((o) => {
+    const tx = txs.find((t) => t.id === o.transaccionId)!;
+    return {
+      id: o.transaccionId,
+      objeto: o.nombre,
+      solicitado: funcById.get(tx.solicitanteId)?.nombreCompleto ?? '—',
+      area: areaById.get(tx.areaId)?.nombre ?? '—',
+      ingreso: tx.fechaIngreso,
+      participantes: o.participanteIds?.length ?? 0,
+      lugar: o.lugar,
+      necesidad: tx.fechaNecesidad,
+    };
+  });
 
   function openModal(item: ModalItem) {
     setTecnicoId(tecnicos[0]?.id ?? 0);
@@ -58,13 +113,19 @@ export default function PendienteAsignacion({
 
   function confirm() {
     if (!modal) return;
-    if (modal.type === 'curso') {
-      setCursos((prev) => prev.filter((r) => r.id !== modal.row.id));
-    } else if (modal.type === 'material') {
-      setMateriales((prev) => prev.filter((r) => r.id !== modal.row.id));
-    } else {
-      setAlmuerzos((prev) => prev.filter((r) => r.id !== modal.row.id));
-    }
+    const txId = modal.row.id;
+
+    $procesosGestion.set(
+      $procesosGestion.get().map((pg) =>
+        pg.transaccionId === txId ? { ...pg, estadoId: 2 } : pg,
+      ),
+    );
+    $transacciones.set(
+      $transacciones.get().map((tx) =>
+        tx.id === txId ? { ...tx, tecnicoId } : tx,
+      ),
+    );
+    $recentTxIds.set($recentTxIds.get().filter((id) => id !== txId));
     setModal(null);
   }
 
@@ -99,7 +160,12 @@ export default function PendienteAsignacion({
             <tbody>
               {cursos.map((row) => (
                 <tr key={row.id}>
-                  <td>{row.objeto}</td>
+                  <td>
+                    {row.objeto}
+                    {recentIds.has(row.id) && (
+                      <span className='nuevo-badge'>Nuevo</span>
+                    )}
+                  </td>
                   <td>{row.solicitado}</td>
                   <td>{row.area}</td>
                   <td>{row.ingreso}</td>
@@ -139,7 +205,12 @@ export default function PendienteAsignacion({
             <tbody>
               {materiales.map((row) => (
                 <tr key={row.id}>
-                  <td>{row.objeto}</td>
+                  <td>
+                    {row.objeto}
+                    {recentIds.has(row.id) && (
+                      <span className='nuevo-badge'>Nuevo</span>
+                    )}
+                  </td>
                   <td>{row.solicitado}</td>
                   <td>{row.area}</td>
                   <td>{row.ingreso}</td>
@@ -179,7 +250,12 @@ export default function PendienteAsignacion({
             <tbody>
               {almuerzos.map((row) => (
                 <tr key={row.id}>
-                  <td>{row.objeto}</td>
+                  <td>
+                    {row.objeto}
+                    {recentIds.has(row.id) && (
+                      <span className='nuevo-badge'>Nuevo</span>
+                    )}
+                  </td>
                   <td>{row.solicitado}</td>
                   <td>{row.area}</td>
                   <td>{row.ingreso}</td>
@@ -198,6 +274,10 @@ export default function PendienteAsignacion({
             </tbody>
           </table>
         </div>
+      )}
+
+      {cursos.length === 0 && materiales.length === 0 && almuerzos.length === 0 && (
+        <p className='empty-state'>Sin elementos pendientes de asignación.</p>
       )}
 
       {modal && (
